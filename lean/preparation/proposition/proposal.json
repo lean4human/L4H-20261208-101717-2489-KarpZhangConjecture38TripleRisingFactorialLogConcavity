@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "its positive support is an interval of integers.",
+      "id": "sequence-and-support",
+      "lean_fragment": "(∀ N, f N = 0 → (∀ i, f (N + i) = 0) ∨ (∀ i ≤ N, f (N - i) = 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F(t;x)=\\sum_{n=1}^{\\infty}f_n\\frac{(t)_{3n}}{(3n-1)!}x^n.",
+      "id": "triple-rising-factorial-weight",
+      "lean_fragment": "if n = 0 then 0 else (ascPochhammer ℝ (3 * n)).eval t / ((3 * n - 1).factorial : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient is obtained by finite Cauchy products of formal series.",
+      "id": "coefficientwise-log-concavity",
+      "lean_fragment": "0 ≤ karpZhang38Coefficient f μ α β m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d535e4518d89dd08b1e88901633b02a1c37fbe92",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states nonnegativity of every finite Turánian coefficient for a fixed sequence satisfying Definition 1.1 and all nonnegative real base parameters and shifts.",
+      "credit": "Dmitrii Karp and Yi Zhang stated Conjecture 3.8 in their 2023 preprint. They credit Ahn Ninh's 2017 private communication for the modified family and its log-concavity proposal. The later Lean proof is due to the TrureTuring contributors.",
+      "motivation": "The authors proved the multiplier-two case of the modified family and reported numerical failure at multiplier four. Conjecture 3.8 addresses the multiplier-three case.",
+      "statement": "For a sequence satisfying the assumptions, let $(t)_j=t(t+1)\\cdots(t+j-1)$ be the rising factorial, with $(t)_0=1$. Form the formal power series\n$$\nF(t;x)=\\sum_{n=1}^{\\infty}f_n\\frac{(t)_{3n}}{(3n-1)!}x^n.\n$$\n\nIs $t\\mapsto F(t;x)$ coefficientwise log-concave on $[0,\\infty)$? More explicitly, for all real $\\mu,\\alpha,\\beta\\geq 0$ and every integer $m\\geq 0$, is\n$$\n[x^m]\\bigl(F(\\mu+\\alpha;x)F(\\mu+\\beta;x)\n      -F(\\mu;x)F(\\mu+\\alpha+\\beta;x)\\bigr)\\geq 0?\n$$\n\nThe coefficient is obtained by finite Cauchy products of formal series.",
+      "title": "Karp–Zhang Conjecture 3.8 on coefficientwise log-concavity of the triple rising-factorial series"
+    },
+    "zh": {
+      "contribution": "Lean 目标对满足定义 1.1 的固定数列及任意非负实数基点与位移，断言每个有限 Turánian 系数非负。",
+      "credit": "Dmitrii Karp 与 Yi Zhang 在 2023 年预印本中提出猜想 3.8，并注明 Ahn Ninh 在 2017 年私人通信中提出修正级数族及其对数凹性猜想。后续 Lean 证明由 TrureTuring 贡献者完成。",
+      "motivation": "原作者证明了修正级数族的二倍指标情形，并报告了四倍指标情形的数值反例。猜想 3.8 讨论三倍指标情形。",
+      "statement": "对满足假设的数列，记上升阶乘为 $(t)_j=t(t+1)\\cdots(t+j-1)$，其中 $(t)_0=1$。定义形式幂级数\n$$\nF(t;x)=\\sum_{n=1}^{\\infty}f_n\\frac{(t)_{3n}}{(3n-1)!}x^n.\n$$\n\n问 $t\\mapsto F(t;x)$ 在 $[0,\\infty)$ 上是否逐系数对数凹。具体地，对任意实数 $\\mu,\\alpha,\\beta\\geq 0$ 和任意整数 $m\\geq 0$，是否都有\n$$\n[x^m]\\bigl(F(\\mu+\\alpha;x)F(\\mu+\\beta;x)\n      -F(\\mu;x)F(\\mu+\\alpha+\\beta;x)\\bigr)\\geq 0?\n$$\n\n各系数由形式级数乘积的有限柯西和给出。",
+      "title": "Karp–Zhang 猜想 3.8（三倍指标上升阶乘级数的逐系数对数凹性）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-101717-2489-KarpZhangConjecture38TripleRisingFactorialLogConcavity",
+  "review_scope": {
+    "boundary_cases": "The domain includes zero parameters, degrees zero and one, and finite interval support. Either zero shift gives the zero Turánian.",
+    "correspondence": {
+      "conclusion": "The coefficient of xᵐ in F(μ+α;x)F(μ+β;x) − F(μ;x)F(μ+α+β;x) is nonnegative for all natural m.",
+      "correspondence": "The target encodes the sequence predicate, gives the coefficient weight in degree zero and positive degrees, and expands the two products over k from zero to m with the signs and parameters of equation (2).",
+      "definitions": "Equation (2) gives the generalized Turánian. Definition 1.1 gives the admissible sequence. Positive-degree coefficients use (t)₃ₙ/(3n−1)! and the series starts at n = 1.",
+      "hypotheses": "The fixed real sequence is nonnegative and nontrivial, satisfies adjacent log-concavity inequalities and has interval support. The real base parameter and both shifts are nonnegative.",
+      "reviewer": "site-review-Msa9Ti8PX6K9d90Q1I5XXTTCJ9UMFkMvfZVKs89fRdY",
+      "scope": "The whole of Conjecture 3.8 for the modified family (7) at multiplier three.",
+      "source_statement": "arXiv:2305.09029v3, §3, Conjecture 3.8, printed p. 8. For a fixed log-concave sequence, the triple rising-factorial series is coefficientwise log-concave."
+    },
+    "dependencies": "The target imports Mathlib only. The frozen environment pins Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Natural indices and degrees, real sequence entries, and nonnegative real base and shifts. The coefficient is formal.",
+    "nonvacuity": "The constant-one sequence is admissible. Its quadratic coefficient of the Turánian at μ = 0 and α = β = 1 is 9.",
+    "preparer": "site-publication-d535e4518d89dd08b1e88901633b02a1c37fbe92",
+    "reviewer": "site-review-Msa9Ti8PX6K9d90Q1I5XXTTCJ9UMFkMvfZVKs89fRdY",
+    "source_sha256": "529e8a647c07bdf283413512153b027c05c27c70af51da94f2c73c3a6d289cf0",
+    "target_digest": "03979d69ae0c9b629b5e0d757826ad67be2dd9581377557cc092883a32ace6e5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitrii Karp",
+      "Yi Zhang"
+    ],
+    "locator": "arXiv:2305.09029v3, §3, Conjecture 3.8 (printed p. 8). See §1, equation (2) and the coefficientwise convention (p. 1), and Definition 1.1 (p. 2).",
+    "path": "README.md",
+    "prior_credit": "Dmitrii Karp and Yi Zhang stated the exact coefficientwise assertion for multiplier three in Conjecture 3.8. Their introduction and §3 credit Ahn Ninh (private communication, 2017) for proposing the modified family in equation (7) and its log-concavity. The pinned TrureTuring declaration D5.S3.Analytic.KarpZhangNinh.Result.result proves the full coefficientwise assertion for multiplier three.",
+    "revision": "d535e4518d89dd08b1e88901633b02a1c37fbe92",
+    "sha256": "529e8a647c07bdf283413512153b027c05c27c70af51da94f2c73c3a6d289cf0"
+  },
+  "source_digest": "529e8a647c07bdf283413512153b027c05c27c70af51da94f2c73c3a6d289cf0",
+  "sources": {
+    "README.md": {
+      "sha256": "529e8a647c07bdf283413512153b027c05c27c70af51da94f2c73c3a6d289cf0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Karp and Zhang's Definition 1.1, including the interval-support condition. -/\ndef karpZhang38LogConcave (f : ℕ → ℝ) : Prop :=\n  (∀ k, 0 ≤ f k) ∧\n  (∃ k, f k ≠ 0) ∧\n  (∀ k, 1 ≤ k → f (k - 1) * f (k + 1) ≤ f k ^ 2) ∧\n  (∀ N, f N = 0 → (∀ i, f (N + i) = 0) ∨ (∀ i ≤ N, f (N - i) = 0))\n\n/-- The rising-factorial weight, with degree zero set to zero. -/\nnoncomputable def karpZhang38Weight (n : ℕ) (t : ℝ) : ℝ :=\n  if n = 0 then 0 else (ascPochhammer ℝ (3 * n)).eval t / ((3 * n - 1).factorial : ℝ)\n\n/-- The degree-`m` Cauchy coefficient of the generalized Turánian in equation (2). -/\nnoncomputable def karpZhang38Coefficient (f : ℕ → ℝ) (μ α β : ℝ) (m : ℕ) : ℝ :=\n  ∑ k ∈ Finset.range (m + 1), f k * f (m - k) *\n    (karpZhang38Weight k (μ + α) * karpZhang38Weight (m - k) (μ + β) -\n      karpZhang38Weight k μ * karpZhang38Weight (m - k) (μ + α + β))\n\n/-- arXiv:2305.09029v3, Conjecture 3.8. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (f : ℕ → ℝ) (μ α β : ℝ) (m : ℕ),\n    karpZhang38LogConcave f → 0 ≤ μ → 0 ≤ α → 0 ≤ β →\n      0 ≤ karpZhang38Coefficient f μ α β m\n",
+    "state": "preparing",
+    "target_digest": "03979d69ae0c9b629b5e0d757826ad67be2dd9581377557cc092883a32ace6e5"
+  },
+  "target_id": "proposition"
+}
