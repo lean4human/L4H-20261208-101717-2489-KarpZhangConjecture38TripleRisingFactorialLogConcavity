@@ -24,6 +24,30 @@
           "value": "这条猜想问的是，当权重取上升阶乘的三倍指标时，输入数列的对数凹性是否足以保证输出级数的逐系数对数凹性。它对应式 (7) 所给级数族的三倍指标情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain includes zero parameters, degrees zero and one, and finite interval support. Either zero shift gives the zero Turánian.",
+        "correspondence": {
+          "conclusion": "The coefficient of xᵐ in F(μ+α;x)F(μ+β;x) − F(μ;x)F(μ+α+β;x) is nonnegative for all natural m.",
+          "correspondence": "The target encodes the sequence predicate, gives the coefficient weight in degree zero and positive degrees, and expands the two products over k from zero to m with the signs and parameters of equation (2).",
+          "definitions": "Equation (2) gives the generalized Turánian. Definition 1.1 gives the admissible sequence. Positive-degree coefficients use (t)₃ₙ/(3n−1)! and the series starts at n = 1.",
+          "hypotheses": "The fixed real sequence is nonnegative and nontrivial, satisfies adjacent log-concavity inequalities and has interval support. The real base parameter and both shifts are nonnegative.",
+          "reviewer": "site-review-Msa9Ti8PX6K9d90Q1I5XXTTCJ9UMFkMvfZVKs89fRdY",
+          "scope": "The whole of Conjecture 3.8 for the modified family (7) at multiplier three.",
+          "source_statement": "arXiv:2305.09029v3, §3, Conjecture 3.8, printed p. 8. For a fixed log-concave sequence, the triple rising-factorial series is coefficientwise log-concave."
+        },
+        "dependencies": "The target imports Mathlib only. The frozen environment pins Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "Natural indices and degrees, real sequence entries, and nonnegative real base and shifts. The coefficient is formal.",
+        "evidence": {
+          "audit_sha256": "4d5369847efc2a3f13fb41b6e229a001f5239578d7ab864b3a909984481ffe95",
+          "owner_pull_request": 1,
+          "proposal_sha256": "65a8e2dbcf7ba13a07f0bae18b3135abc71d9bbe4a7867b3bffd210dfe9b8068"
+        },
+        "nonvacuity": "The constant-one sequence is admissible. Its quadratic coefficient of the Turánian at μ = 0 and α = β = 1 is 9.",
+        "preparer": "site-publication-d535e4518d89dd08b1e88901633b02a1c37fbe92",
+        "reviewer": "site-review-Msa9Ti8PX6K9d90Q1I5XXTTCJ9UMFkMvfZVKs89fRdY",
+        "source_sha256": "529e8a647c07bdf283413512153b027c05c27c70af51da94f2c73c3a6d289cf0",
+        "target_digest": "03979d69ae0c9b629b5e0d757826ad67be2dd9581377557cc092883a32ace6e5"
+      },
       "source": {
         "authors": [
           "Dmitrii Karp",
@@ -35,7 +59,7 @@
         "revision": "d535e4518d89dd08b1e88901633b02a1c37fbe92",
         "sha256": "529e8a647c07bdf283413512153b027c05c27c70af51da94f2c73c3a6d289cf0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "03979d69ae0c9b629b5e0d757826ad67be2dd9581377557cc092883a32ace6e5"
     }
   }
