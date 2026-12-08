@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Leading and trailing zeros are allowed. At N = 0 the left side of the zero test concerns only f₀.",
+      "clause": "sequence-and-support",
+      "conclusion": "karpZhang38LogConcave implements all four conditions, with the same f used at all four shifted arguments.",
+      "definitions": "Definition 1.1 uses adjacent log-concavity and the two-sided zero test for interval support.",
+      "dependencies": "Natural arithmetic and real product, square and order suffice.",
+      "hypotheses": "The sequence is nonnegative and nontrivial. It satisfies the adjacent inequalities at k ≥ 1 and the zero test at every N.",
+      "nonvacuity": "The constant-one sequence is admissible.",
+      "quantifiers": "One sequence f : ℕ → ℝ is chosen before the real shifts and degree.",
+      "scope_and_credit": "Definition 1.1 is on p. 2. Conjecture 3.8 explicitly requires independence from the parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is zero even when f₀ is positive. At n = 1 the weight is t(t+1)(t+2)/2.",
+      "clause": "triple-rising-factorial-weight",
+      "conclusion": "The target reproduces the exact modified series in Conjecture 3.8.",
+      "definitions": "Positive-degree weights use (t)₃ₙ/(3n−1)!. The constant weight is zero.",
+      "dependencies": "Mathlib's ascPochhammer evaluates the ascending product. Nat.factorial supplies the normalization.",
+      "hypotheses": "The factor fₙ is the same sequence entry at every parameter value.",
+      "nonvacuity": "At t = 1, the degree-one weight is 3.",
+      "quantifiers": "Every natural coefficient index is included, and the parameter t ranges over nonnegative reals.",
+      "scope_and_credit": "Karp and Zhang give the specific weight on p. 8. Section 3 credits Ahn Ninh's 2017 private communication for family (7) and its log-concavity proposal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees 0 and 1 give zero. A zero shift gives zero, using symmetry of the Cauchy product when necessary. The parameter μ may be zero.",
+      "clause": "coefficientwise-log-concavity",
+      "conclusion": "Each coefficient of the difference in equation (2) is nonnegative.",
+      "definitions": "In degree m the Cauchy products pair indices k and m−k for k from 0 to m. The shifted pair at μ+α and μ+β comes first and the pair at μ and μ+α+β is subtracted.",
+      "dependencies": "Finset.range (m + 1) includes each Cauchy index exactly once. The coefficient needs no convergence assumption.",
+      "hypotheses": "The admissible sequence remains fixed and all parameters are in the range specified in §1.",
+      "nonvacuity": "For fₙ = 1, μ = 0, α = β = 1 and m = 2, the coefficient is 9.",
+      "quantifiers": "For every natural degree m and all real μ, α and β with μ, α, β ≥ 0.",
+      "scope_and_credit": "The sign and shift convention comes from equation (2) and the paragraph following it on p. 1. Conjecture 3.8 applies it to the multiplier-three series.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "65a8e2dbcf7ba13a07f0bae18b3135abc71d9bbe4a7867b3bffd210dfe9b8068",
+  "repository": "lean4human/L4H-20261208-101717-2489-KarpZhangConjecture38TripleRisingFactorialLogConcavity",
+  "reviewer_operation": "site-review-Msa9Ti8PX6K9d90Q1I5XXTTCJ9UMFkMvfZVKs89fRdY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The standalone Conjecture 3.8 is interpreted with Definition 1.1 and equation (2) in arXiv:2305.09029v3. The frozen manuscript and Lean retain the complete sequence predicate, the fixed sequence across shifts, the zero constant term and triple rising-factorial weight over (3n−1)!, and the nonnegative Cauchy coefficient of every degree for all nonnegative real μ, α and β. Section 3 records this precise case as open in the cited version and attributes the modified family to Ahn Ninh. Conjectures 4.2 and 5.2 concern separate series.",
+  "source_digest": "529e8a647c07bdf283413512153b027c05c27c70af51da94f2c73c3a6d289cf0",
+  "target_id": "proposition"
+}
