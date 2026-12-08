@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-101717-2489-KarpZhangConjecture38TripleRisingFactorialLogConcavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a sequence satisfying the assumptions, let $(t)_j=t(t+1)\\cdots(t+j-1)$ be the rising factorial, with $(t)_0=1$. Form the formal power series\n$$\nF(t;x)=\\sum_{n=1}^{\\infty}f_n\\frac{(t)_{3n}}{(3n-1)!}x^n.\n$$\n\nIs $t\\mapsto F(t;x)$ coefficientwise log-concave on $[0,\\infty)$? More explicitly, for all real $\\mu,\\alpha,\\beta\\geq 0$ and every integer $m\\geq 0$, is\n$$\n[x^m]\\bigl(F(\\mu+\\alpha;x)F(\\mu+\\beta;x)\n      -F(\\mu;x)F(\\mu+\\alpha+\\beta;x)\\bigr)\\geq 0?\n$$\n\nThe coefficient is obtained by finite Cauchy products of formal series.",
+          "title": "Karp–Zhang Conjecture 3.8 on coefficientwise log-concavity of the triple rising-factorial series",
+          "value": "The conjecture asks whether the weights formed from every third rising-factorial order preserve coefficientwise log-concavity when the input sequence is log-concave. It is the multiplier-three case of the modified family in equation (7)."
+        },
+        "zh": {
+          "statement": "对满足假设的数列，记上升阶乘为 $(t)_j=t(t+1)\\cdots(t+j-1)$，其中 $(t)_0=1$。定义形式幂级数\n$$\nF(t;x)=\\sum_{n=1}^{\\infty}f_n\\frac{(t)_{3n}}{(3n-1)!}x^n.\n$$\n\n问 $t\\mapsto F(t;x)$ 在 $[0,\\infty)$ 上是否逐系数对数凹。具体地，对任意实数 $\\mu,\\alpha,\\beta\\geq 0$ 和任意整数 $m\\geq 0$，是否都有\n$$\n[x^m]\\bigl(F(\\mu+\\alpha;x)F(\\mu+\\beta;x)\n      -F(\\mu;x)F(\\mu+\\alpha+\\beta;x)\\bigr)\\geq 0?\n$$\n\n各系数由形式级数乘积的有限柯西和给出。",
+          "title": "Karp–Zhang 猜想 3.8（三倍指标上升阶乘级数的逐系数对数凹性）",
+          "value": "这条猜想问的是，当权重取上升阶乘的三倍指标时，输入数列的对数凹性是否足以保证输出级数的逐系数对数凹性。它对应式 (7) 所给级数族的三倍指标情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dmitrii Karp",
+          "Yi Zhang"
+        ],
+        "locator": "arXiv:2305.09029v3, §3, Conjecture 3.8 (printed p. 8). See §1, equation (2) and the coefficientwise convention (p. 1), and Definition 1.1 (p. 2).",
+        "path": "README.md",
+        "prior_credit": "Dmitrii Karp and Yi Zhang stated the exact coefficientwise assertion for multiplier three in Conjecture 3.8. Their introduction and §3 credit Ahn Ninh (private communication, 2017) for proposing the modified family in equation (7) and its log-concavity. The pinned TrureTuring declaration D5.S3.Analytic.KarpZhangNinh.Result.result proves the full coefficientwise assertion for multiplier three.",
+        "revision": "d535e4518d89dd08b1e88901633b02a1c37fbe92",
+        "sha256": "529e8a647c07bdf283413512153b027c05c27c70af51da94f2c73c3a6d289cf0"
+      },
+      "state": "preparing",
+      "target_digest": "03979d69ae0c9b629b5e0d757826ad67be2dd9581377557cc092883a32ace6e5"
+    }
+  }
 }
